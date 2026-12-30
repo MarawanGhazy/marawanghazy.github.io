@@ -43,6 +43,30 @@
     });
   }
 
+  // Copy email button feedback
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const copyText = document.getElementById('copyEmailText');
+  if (copyBtn && copyText) {
+    copyBtn.addEventListener('click', () => {
+      const email = copyBtn.dataset.email || 'marawang10@gmail.com';
+      const showCopied = () => {
+        copyText.textContent = 'Copied!';
+        setTimeout(() => { copyText.textContent = 'Copy Email'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showCopied).catch(showCopied);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopied();
+      }
+    });
+  }
+
   // Reveal animations on scroll + animate XP progress bars when visible
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
